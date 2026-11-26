@@ -1,0 +1,64 @@
+name: Diagnose Mac launch
+
+on:
+  push:
+    paths: [".github/workflows/diagnose-mac.yml"]
+  workflow_dispatch:
+
+jobs:
+  diagnose:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Build exactly as the release does
+        run: |
+          sw_vers; uname -m
+          pyinstaller --noconfirm --clean --windowed --name "PDF to PowerPoint" --icon icon.png \
+            --collect-all customtkinter --collect-all tkinterdnd2 --collect-submodules pymupdf \
+            --collect-data pptx --osx-bundle-identifier uk.helliott.pdf2pptx pdf2pptx_gui.py
+          codesign --force --deep --sign - "dist/PDF to PowerPoint.app"
+          ditto -c -k --keepParent "dist/PDF to PowerPoint.app" app.zip
+      - name: Unpack like Finder and inspect
+        run: |
+          mkdir -p ~/Applications/t && ditto -x -k app.zip ~/Applications/t
+          APP="$HOME/Applications/t/PDF to PowerPoint.app"
+          echo "== Info.plist"; plutil -p "$APP/Contents/Info.plist"
+          echo "== codesign"; codesign -dvvv "$APP" 2>&1 | head -20
+          codesign --verify --deep --strict --verbose=4 "$APP" 2>&1 | tail -5
+          echo "== file arch"; file "$APP/Contents/MacOS/PDF to PowerPoint"
+      - name: Open via LaunchServices, not quarantined
+        run: |
+          APP="$HOME/Applications/t/PDF to PowerPoint.app"
+          open "$APP" ; echo "open exit=$?"; sleep 15
+          pgrep -fl "PDF to PowerPoint" && echo "RUNNING (no quarantine)" || echo "NOT RUNNING (no quarantine)"
+          pkill -f "PDF to PowerPoint" || true; sleep 2
+      - name: Open via LaunchServices, quarantined like a browser download
+        run: |
+          APP="$HOME/Applications/t/PDF to PowerPoint.app"
+          Q="0083;$(printf %x $(date +%s));Safari;$(uuidgen)"
+          xattr -w -r com.apple.quarantine "$Q" "$APP" 2>/dev/null || find "$APP" -exec xattr -w com.apple.quarantine "$Q" {} \;
+          xattr -l "$APP" | head -3
+          START=$(date "+%Y-%m-%d %H:%M:%S")
+          open "$APP" ; echo "open exit=$?"; sleep 15
+          pgrep -fl "PDF to PowerPoint" && echo "RUNNING (quarantined)" || echo "NOT RUNNING (quarantined)"
+          pkill -f "PDF to PowerPoint" || true
+          echo "== spctl"; spctl --assess --type execute -vvv "$APP" 2>&1 || true
+          echo "== syspolicy_check"; syspolicy_check distribution "$APP" 2>&1 | head -40 || true
+          echo "== logs"; log show --start "$START" --style compact \
+            --predicate 'process == "syspolicyd" OR process == "amfid" OR process == "kernel" AND eventMessage CONTAINS[c] "PDF to PowerPoint" OR subsystem == "com.apple.launchservices" AND eventMessage CONTAINS[c] "PDF"' 2>/dev/null \
+            | grep -viE "TCC|sandbox: mdworker" | tail -60
+      - name: Launch the binary directly (no LaunchServices)
+        run: |
+          APP="$HOME/Applications/t/PDF to PowerPoint.app"
+          "$APP/Contents/MacOS/PDF to PowerPoint" > direct.log 2>&1 & sleep 15
+          pgrep -fl "PDF to PowerPoint" && echo "RUNNING (direct)" || { echo "NOT RUNNING (direct)"; cat direct.log; }
+          pkill -f "PDF to PowerPoint" || true

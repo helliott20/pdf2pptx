@@ -45,6 +45,32 @@ jobs:
             pyinstaller --osx-bundle-identifier uk.helliott.pdf2pptx "${COMMON[@]}"
           fi
 
+      - name: Sign Mac app (ad-hoc)
+        if: runner.os == 'macOS'
+        run: |
+          codesign --force --deep --sign - "dist/PDF to PowerPoint.app"
+          codesign --verify --deep --strict --verbose=2 "dist/PDF to PowerPoint.app"
+
+      - name: Launch test (app starts and stays open)
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            BIN="dist/PDF to PowerPoint.exe"
+          else
+            BIN="dist/PDF to PowerPoint.app/Contents/MacOS/PDF to PowerPoint"
+          fi
+          "$BIN" > launch.log 2>&1 &
+          PID=$!
+          sleep 25
+          if kill -0 $PID 2>/dev/null || { [ "$RUNNER_OS" = "Windows" ] && tasklist | grep -qi "PDF to PowerPoint"; }; then
+            echo "App is running after 25s"
+            kill $PID 2>/dev/null || true
+            [ "$RUNNER_OS" = "Windows" ] && taskkill //F //IM "PDF to PowerPoint.exe" || true
+          else
+            echo "App exited early. Output:"; cat launch.log; exit 1
+          fi
+          cat launch.log || true
+
       - name: Smoke test (convert a PDF headless)
         shell: bash
         run: |

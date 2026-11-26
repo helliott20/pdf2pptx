@@ -117,6 +117,44 @@ def image_bytes(doc, xref):
     return pix.tobytes("png")
 
 
+def trim_to_visible(bg_page, rect, zoom, pix):
+    """Crop a picture to the pixels that differ from the background behind it,
+    so a clipped logo becomes a tight picture rather than a box of empty space."""
+    try:
+        from PIL import Image, ImageChops
+        bg = bg_page.get_pixmap(clip=rect, matrix=fitz.Matrix(zoom, zoom), alpha=False)
+        a = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+        b = Image.frombytes("RGB", (bg.width, bg.height), bg.samples)
+        if a.size != b.size:
+            raise ValueError
+        diff = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 12 else 0)
+        box = diff.getbbox()
+        if not box:
+            return None, rect  # nothing visible (fully clipped or hidden)
+        pad = 2
+        x0, y0 = max(0, box[0] - pad), max(0, box[1] - pad)
+        x1, y1 = min(a.width, box[2] + pad), min(a.height, box[3] + pad)
+        if (x1 - x0) * (y1 - y0) > 0.97 * a.width * a.height:
+            x0, y0, x1, y1 = 0, 0, a.width, a.height
+        sx, sy = rect.width / a.width, rect.height / a.height
+        new = fitz.Rect(rect.x0 + x0 * sx, rect.y0 + y0 * sy, rect.x0 + x1 * sx, rect.y0 + y1 * sy)
+        buf = io.BytesIO()
+        a.crop((x0, y0, x1, y1)).save(buf, "PNG")
+        return buf.getvalue(), new
+    except Exception:
+        return pix.tobytes("png"), rect
+
+
+def image_scale(doc, xref, rect):
+    """Zoom that renders a picture at roughly its own pixel size (2x to 4x)."""
+    try:
+        w = doc.extract_image(xref).get("width") or 0
+    except Exception:
+        w = 0
+    z = w / rect.width if rect.width else 2
+    return min(4.0, max(2.0, z))
+
+
 def text_blocks(page):
     flags = fitz.TEXT_PRESERVE_WHITESPACE | fitz.TEXT_PRESERVE_LIGATURES
     blocks = []
@@ -238,19 +276,12 @@ def convert(pdf_path, out_path=None, dpi=200, flat=False):
     prs = Presentation()
     prs.slide_width, prs.slide_height = emu(first.width), emu(first.height)
     blank = prs.slide_layouts[6]
-    removed = set()
-
+    # Pass 1: find text and pictures, strip the text from the working copy
+    pages = []
     for pno in range(len(src)):
         page, wpage = src[pno], work[pno]
-        area = page.rect.get_area()
-        slide = prs.slides.add_slide(blank)
-        sx = first.width / page.rect.width  # scale odd-sized pages to the deck size
-        sy = first.height / page.rect.height
-
         blocks = [] if flat else text_blocks(page)
-        imgs = [] if flat else page_images(page, area)
-
-        # 1. background = page minus text minus content pictures
+        imgs = [] if flat else page_images(page, page.rect.get_area())
         if blocks:
             for lines in blocks:
                 for l in lines:
@@ -260,24 +291,61 @@ def convert(pdf_path, out_path=None, dpi=200, flat=False):
             wpage.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE,
                                    graphics=getattr(fitz, "PDF_REDACT_LINE_ART_NONE", 0),
                                    text=getattr(fitz, "PDF_REDACT_TEXT_REMOVE", 0))
+        pages.append((blocks, imgs))
+
+    # Pass 2: each picture exactly as the page shows it (crops, masks, recolouring),
+    # rendered from the text-free copy. Pictures drawn on top of it are hidden first.
+    textless = work.tobytes() if any(imgs for _, imgs in pages) else None
+    crops = []
+    for pno, (blocks, imgs) in enumerate(pages):
+        out = []
+        for i, (xref, r) in enumerate(imgs):
+            above = {x for x, rr in imgs[i + 1:] if x != xref and rr.intersects(r)}
+            if above:
+                tmp = fitz.open("pdf", textless)
+                for x in above:
+                    try:
+                        tmp[pno].delete_image(x)
+                    except Exception:
+                        pass
+                tp = tmp[pno]
+            else:
+                tp = work[pno]
+            native = max(1.0, image_scale(src, xref, r))
+            pix = tp.get_pixmap(clip=r, matrix=fitz.Matrix(native, native), alpha=False)
+            out.append((xref, r, native, pix))
+        crops.append(out)
+
+    # Pass 3: backgrounds without the pictures, then build the slides
+    removed = set()
+    for pno, (blocks, imgs) in enumerate(pages):
         for xref, _ in imgs:
             if xref not in removed:
                 try:
-                    wpage.delete_image(xref)
-                    removed.add(xref)
+                    work[pno].delete_image(xref)
                 except Exception:
                     pass
+                removed.add(xref)
+
+    for pno in range(len(src)):
+        page, wpage = src[pno], work[pno]
+        blocks, imgs = pages[pno]
+        slide = prs.slides.add_slide(blank)
+        sx = first.width / page.rect.width  # scale odd-sized pages to the deck size
+        sy = first.height / page.rect.height
+
         pix = wpage.get_pixmap(dpi=dpi, alpha=False)
         slide.shapes.add_picture(io.BytesIO(pix.tobytes("png")), 0, 0,
                                  prs.slide_width, prs.slide_height).name = "Background"
 
-        # 2. pictures, in original stacking order
-        for xref, r in imgs:
-            data = image_bytes(src, xref)
-            if data:
-                pic = slide.shapes.add_picture(io.BytesIO(data), emu(r.x0 * sx), emu(r.y0 * sy),
-                                               emu(r.width * sx), emu(r.height * sy))
-                pic.name = f"Picture {xref}"
+        # pictures, in original stacking order, trimmed to what is actually visible
+        for xref, r, z, ppix in crops[pno]:
+            data, r = trim_to_visible(wpage, r, z, ppix)
+            if data is None:
+                continue
+            pic = slide.shapes.add_picture(io.BytesIO(data), emu(r.x0 * sx), emu(r.y0 * sy),
+                                           emu(r.width * sx), emu(r.height * sy))
+            pic.name = f"Picture {xref}"
 
         # 3. editable text
         links = [(fitz.Rect(l["from"]), l["uri"]) for l in page.get_links() if l.get("uri")]

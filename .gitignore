@@ -1,0 +1,10 @@
+build/
+dist/
+*.spec
+__pycache__/
+*.pptx
+smoke.pdf
+.impeccable/review/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/config.local.json

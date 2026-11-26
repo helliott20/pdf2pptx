@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T08:50:10+00:00",
+  "title": "Design System: PDF to PowerPoint",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0B0C0C",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242525",
+          "#414242",
+          "#606161",
+          "#818282",
+          "#A4A5A5",
+          "#C8C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "hint-grey": {
+        "role": "neutral",
+        "displayName": "Hint Grey",
+        "canonical": "#505A5F",
+        "tonalRamp": [
+          "#090C0D",
+          "#212628",
+          "#3C4347",
+          "#5A6368",
+          "#7A8489",
+          "#9EA7AB",
+          "#C4CACE",
+          "#EAEFF2"
+        ]
+      },
+      "rule-grey": {
+        "role": "neutral",
+        "displayName": "Rule Grey",
+        "canonical": "#B1B4B6",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#242526",
+          "#404243",
+          "#5F6263",
+          "#808384",
+          "#A3A5A7",
+          "#C7C9CA",
+          "#EDEFEF"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "link-blue": {
+        "role": "secondary",
+        "displayName": "Link Blue",
+        "canonical": "#1D70B8",
+        "tonalRamp": [
+          "#000B22",
+          "#00264A",
+          "#064475",
+          "#1A64A4",
+          "#4086CA",
+          "#72AAE3",
+          "#A2CEFC",
+          "#D2F2FF"
+        ]
+      },
+      "link-blue-hover": {
+        "role": "secondary",
+        "displayName": "Link Blue Hover",
+        "canonical": "#003078",
+        "tonalRamp": [
+          "#010922",
+          "#0C244A",
+          "#1F4176",
+          "#3560A5",
+          "#5582CA",
+          "#80A6E3",
+          "#ACCBFC",
+          "#D9F0FF"
+        ]
+      },
+      "go-green": {
+        "role": "primary",
+        "displayName": "Go Green",
+        "canonical": "#00703C",
+        "tonalRamp": [
+          "#001103",
+          "#002E14",
+          "#094F2B",
+          "#1D7343",
+          "#459563",
+          "#77B68B",
+          "#A6D7B5",
+          "#D5F9DF"
+        ]
+      },
+      "go-green-hover": {
+        "role": "primary",
+        "displayName": "Go Green Hover",
+        "canonical": "#005A30",
+        "tonalRamp": [
+          "#001004",
+          "#052D17",
+          "#194E2F",
+          "#2E7149",
+          "#519369",
+          "#7EB490",
+          "#ABD5B8",
+          "#D9F8E2"
+        ]
+      },
+      "go-green-edge": {
+        "role": "primary",
+        "displayName": "Go Green Edge",
+        "canonical": "#002D18",
+        "tonalRamp": [
+          "#030E07",
+          "#152A1E",
+          "#2C4A38",
+          "#456B55",
+          "#668D75",
+          "#8EAE9A",
+          "#B7D1C0",
+          "#E1F4E8"
+        ]
+      },
+      "go-green-off": {
+        "role": "primary",
+        "displayName": "Go Green Off",
+        "canonical": "#7FB79D",
+        "tonalRamp": [
+          "#010F08",
+          "#0F2B20",
+          "#254B3A",
+          "#3C6D57",
+          "#5D8F78",
+          "#87B09C",
+          "#B2D2C2",
+          "#DEF5E9"
+        ]
+      },
+      "button-grey": {
+        "role": "neutral",
+        "displayName": "Button Grey",
+        "canonical": "#F3F2F1",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252524",
+          "#424241",
+          "#626160",
+          "#838281",
+          "#A5A5A4",
+          "#C9C9C8",
+          "#EFEEEE"
+        ]
+      },
+      "button-grey-hover": {
+        "role": "neutral",
+        "displayName": "Button Grey Hover",
+        "canonical": "#DBDAD9",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252524",
+          "#424241",
+          "#626160",
+          "#838281",
+          "#A5A5A4",
+          "#C9C9C8",
+          "#EFEEEE"
+        ]
+      },
+      "button-grey-edge": {
+        "role": "neutral",
+        "displayName": "Button Grey Edge",
+        "canonical": "#929191",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#626161",
+          "#838282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EFEEEE"
+        ]
+      },
+      "error-red": {
+        "role": "tertiary",
+        "displayName": "Error Red",
+        "canonical": "#D4351C",
+        "tonalRamp": [
+          "#240000",
+          "#4F0000",
+          "#7F0A00",
+          "#B12108",
+          "#DA4B34",
+          "#F47E68",
+          "#FFAC9A",
+          "#FFDBCC"
+        ]
+      },
+      "focus-yellow": {
+        "role": "tertiary",
+        "displayName": "Focus Yellow",
+        "canonical": "#FFDD00",
+        "tonalRamp": [
+          "#140900",
+          "#342200",
+          "#573F00",
+          "#7C5E00",
+          "#9E8000",
+          "#BDA524",
+          "#DCCA74",
+          "#FCF0B4"
+        ]
+      },
+      "tag-waiting-bg": {
+        "role": "status",
+        "displayName": "Tag Waiting Bg",
+        "canonical": "#E5E6E7",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#A4A5A6",
+          "#C8C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "tag-waiting-text": {
+        "role": "status",
+        "displayName": "Tag Waiting Text",
+        "canonical": "#282D30",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#232527",
+          "#3F4345",
+          "#5D6265",
+          "#7E8386",
+          "#A1A6A9",
+          "#C6CACC",
+          "#ECEFF1"
+        ]
+      },
+      "tag-converting-bg": {
+        "role": "status",
+        "displayName": "Tag Converting Bg",
+        "canonical": "#BBD4EA",
+        "tonalRamp": [
+          "#060C12",
+          "#1B2630",
+          "#344451",
+          "#506475",
+          "#708598",
+          "#96A8B7",
+          "#BDCBD8",
+          "#E5F0F9"
+        ]
+      },
+      "tag-converting-text": {
+        "role": "status",
+        "displayName": "Tag Converting Text",
+        "canonical": "#0C2D4A",
+        "tonalRamp": [
+          "#030C16",
+          "#162737",
+          "#2D445B",
+          "#466482",
+          "#6686A5",
+          "#8EA8C3",
+          "#B7CCE1",
+          "#E1F1FF"
+        ]
+      },
+      "tag-done-bg": {
+        "role": "status",
+        "displayName": "Tag Done Bg",
+        "canonical": "#CCE2D8",
+        "tonalRamp": [
+          "#070D0A",
+          "#1E2823",
+          "#384640",
+          "#54665E",
+          "#75877F",
+          "#9AA9A2",
+          "#C0CDC7",
+          "#E8F1ED"
+        ]
+      },
+      "tag-done-text": {
+        "role": "status",
+        "displayName": "Tag Done Text",
+        "canonical": "#005A30",
+        "tonalRamp": [
+          "#001004",
+          "#052D17",
+          "#194E2F",
+          "#2E7149",
+          "#519369",
+          "#7EB490",
+          "#ABD5B8",
+          "#D9F8E2"
+        ]
+      },
+      "tag-failed-bg": {
+        "role": "status",
+        "displayName": "Tag Failed Bg",
+        "canonical": "#F4CDC6",
+        "tonalRamp": [
+          "#120807",
+          "#31201D",
+          "#533B37",
+          "#775953",
+          "#9A7974",
+          "#BA9E99",
+          "#DAC3BF",
+          "#FBEAE7"
+        ]
+      },
+      "tag-failed-text": {
+        "role": "status",
+        "displayName": "Tag Failed Text",
+        "canonical": "#2A0B06",
+        "tonalRamp": [
+          "#130806",
+          "#331F1B",
+          "#553A35",
+          "#7B5750",
+          "#9E7870",
+          "#BD9C95",
+          "#DDC2BD",
+          "#FDE9E5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Window title and confirmation panel count only."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Questions, section headings, file names, tags, primary button."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Hints, answers, paths, status line, secondary buttons; underlined for links."
+      }
+    },
+    "shadows": [],
+    "edges": [
+      {
+        "name": "button-edge",
+        "value": "2px solid band beneath the button, go-green-edge or button-grey-edge",
+        "purpose": "The only lift in the system; replaces shadow."
+      },
+      {
+        "name": "drop-dash",
+        "value": "2px dashed #505A5F, dash 6 on 4 off",
+        "purpose": "Empty drop area frame."
+      },
+      {
+        "name": "error-frame",
+        "value": "4px solid #D4351C",
+        "purpose": "Error summary frame."
+      },
+      {
+        "name": "row-rule",
+        "value": "1px solid #B1B4B6",
+        "purpose": "Divider under each file row."
+      }
+    ],
+    "motion": [
+      {
+        "name": "instant",
+        "value": "none",
+        "purpose": "No easing or transitions; hover, focus and status changes switch instantly."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "window-min",
+        "value": "560x680"
+      },
+      {
+        "name": "window-default",
+        "value": "640x740"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one green action, standing on a 2px darker edge. Hover darkens, focus turns yellow, disabled pales and leaves the Tab order.",
+      "html": "<span class=\"ds-edge-green\"><button class=\"ds-btn-primary\">Convert PDFs</button></span> <span class=\"ds-edge-off\"><button class=\"ds-btn-primary\" disabled>Converting</button></span>",
+      "css": ".ds-edge-green,.ds-edge-off{display:inline-block;padding-bottom:2px;background:#002D18;margin-right:12px} .ds-edge-off{background:#7FB79D} .ds-btn-primary{display:block;font-family:system-ui, 'Segoe UI', -apple-system, sans-serif;font-size:14px;font-weight:700;width:170px;height:40px;border:0;border-radius:0;background:#00703C;color:#FFFFFF;cursor:pointer} .ds-btn-primary:hover{background:#005A30} .ds-btn-primary:focus-visible{outline:none;background:#FFDD00;color:#0B0C0C} .ds-btn-primary:disabled{background:#7FB79D;color:#FFFFFF;cursor:default}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Grey square button on a grey 2px edge, for adding files.",
+      "html": "<span class=\"ds-edge-grey\"><button class=\"ds-btn-secondary\">Add files</button></span>",
+      "css": ".ds-edge-grey{display:inline-block;padding-bottom:2px;background:#929191} .ds-btn-secondary{display:block;font-family:system-ui, 'Segoe UI', -apple-system, sans-serif;font-size:14px;width:120px;height:34px;border:0;border-radius:0;background:#F3F2F1;color:#0B0C0C;cursor:pointer} .ds-btn-secondary:hover{background:#DBDAD9} .ds-btn-secondary:focus-visible{outline:none;background:#FFDD00}"
+    },
+    {
+      "name": "Text Action Link",
+      "kind": "custom",
+      "refersTo": "link-action",
+      "description": "Underlined blue text for minor actions: Remove, Open, Change, Clear list.",
+      "html": "<a href=\"#\" class=\"ds-link\">Clear list</a>",
+      "css": ".ds-link{font-family:system-ui, 'Segoe UI', -apple-system, sans-serif;font-size:14px;color:#1D70B8;text-decoration:underline;padding:1px 2px} .ds-link:hover{color:#003078} .ds-link:focus-visible{outline:none;background:#FFDD00;color:#0B0C0C}"
+    },
+    {
+      "name": "Radio Question",
+      "kind": "input",
+      "refersTo": "radio",
+      "description": "Bold question with 22px ink-ringed radios side by side; the radio circle is the only curve in the system.",
+      "html": "<fieldset class=\"ds-q\"><legend>Image quality</legend><label><input type=\"radio\" name=\"q\"> Standard</label><label><input type=\"radio\" name=\"q\" checked> High</label><label><input type=\"radio\" name=\"q\"> Very high</label></fieldset>",
+      "css": ".ds-q{border:0;padding:0;margin:0;font-family:system-ui, 'Segoe UI', -apple-system, sans-serif;font-size:14px;color:#0B0C0C} .ds-q legend{font-weight:700;margin-bottom:6px;padding:0} .ds-q label{display:inline-flex;align-items:center;gap:6px;margin-right:22px} .ds-q input{appearance:none;width:22px;height:22px;border:2px solid #0B0C0C;border-radius:50%;margin:0;background:#FFFFFF} .ds-q input:checked{border-width:7px} .ds-q label:focus-within{background:#FFDD00}"
+    },
+    {
+      "name": "Checkbox",
+      "kind": "input",
+      "refersTo": "checkbox",
+      "description": "Square 22px ink-bordered checkbox, ink fill with white tick when on.",
+      "html": "<label class=\"ds-check\"><input type=\"checkbox\" checked> Keep text and pictures editable</label>",
+      "css": ".ds-check{display:inline-flex;align-items:center;gap:8px;font-family:system-ui, 'Segoe UI', -apple-system, sans-serif;font-size:14px;color:#0B0C0C} .ds-check input{appearance:none;width:22px;height:22px;border:2px solid #0B0C0C;border-radius:0;margin:0;display:grid;place-content:center} .ds-check input:checked{background:#0B0C0C} .ds-check input:checked::after{content:'';width:5px;height:10px;border:solid #FFFFFF;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)} .ds-check:focus-within{background:#FFDD00}"
+    },
+    {
+      "name": "File Row with Status Tags",
+      "kind": "custom",
+      "refersTo": "file-row",
+      "description": "Fixed 54px row: name over detail, 112px tinted status tag, one text action, 1px rule beneath. The list scrollbar (10px square rule-grey thumb) shows only when rows overflow.",
+      "html": "<div class=\"ds-rows\"><div class=\"ds-row\"><div><b>test.pdf</b><span>test.pptx, 10 slides</span></div><i class=\"ds-tag ds-done\">Done</i><a href=\"#\">Open</a></div><div class=\"ds-row\"><div><b>lo.pdf</b><span>/Users/me/Slides</span></div><i class=\"ds-tag ds-conv\">Converting</i><a></a></div><div class=\"ds-row\"><div><b>mixed.pdf</b><span>/Users/me/Slides</span></div><i class=\"ds-tag ds-wait\">Waiting</i><a href=\"#\">Remove</a></div><div class=\"ds-row\"><div><b>broken.pdf</b><span class=\"ds-err\">Could not convert. See the problem above.</span></div><i class=\"ds-tag ds-fail\">Failed</i><a></a></div></div>",
+      "css": ".ds-rows{font-family:system-ui, 'Segoe UI', -apple-system, sans-serif;font-size:14px;color:#0B0C0C;width:520px} .ds-row{display:grid;grid-template-columns:1fr 112px 64px;align-items:center;gap:12px;height:54px;border-bottom:1px solid #B1B4B6} .ds-row div{display:flex;flex-direction:column} .ds-row span{color:#505A5F} .ds-row .ds-err{color:#D4351C} .ds-row a{color:#1D70B8;text-decoration:underline} .ds-row a:focus-visible{outline:none;background:#FFDD00;color:#0B0C0C} .ds-tag{font-style:normal;font-weight:700;height:26px;line-height:26px;text-align:center} .ds-wait{background:#E5E6E7;color:#282D30} .ds-conv{background:#BBD4EA;color:#0C2D4A} .ds-done{background:#CCE2D8;color:#005A30} .ds-fail{background:#F4CDC6;color:#2A0B06}"
+    },
+    {
+      "name": "Drop Area",
+      "kind": "custom",
+      "refersTo": "drop-area",
+      "description": "Dashed 2px hint-grey box with a bold prompt and the two choose buttons; fills button grey while dragged over.",
+      "html": "<div class=\"ds-drop\"><b>Drag and drop PDFs or a folder here</b><div><button>Choose files</button><button>Choose a folder</button></div></div>",
+      "css": ".ds-drop{font-family:system-ui, 'Segoe UI', -apple-system, sans-serif;font-size:14px;color:#0B0C0C;height:150px;border:2px dashed #505A5F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#FFFFFF} .ds-drop:hover{background:#F3F2F1} .ds-drop button{font:inherit;height:34px;min-width:120px;border:0;border-radius:0;background:#F3F2F1;color:#0B0C0C;box-shadow:inset 0 -2px 0 #929191;margin:0 5px;cursor:pointer} .ds-drop button:hover{background:#DBDAD9} .ds-drop button:focus-visible{outline:none;background:#FFDD00}"
+    },
+    {
+      "name": "Error Summary",
+      "kind": "card",
+      "refersTo": "error-summary",
+      "description": "4px red frame, bold heading, one red line per failed file with its fix.",
+      "html": "<div class=\"ds-errsum\"><b>There is a problem</b><p>broken.pdf: this file can’t be opened as a PDF. It may be damaged or not really a PDF.</p></div>",
+      "css": ".ds-errsum{font-family:system-ui, 'Segoe UI', -apple-system, sans-serif;font-size:14px;color:#0B0C0C;border:4px solid #D4351C;padding:12px 14px;background:#FFFFFF} .ds-errsum p{color:#D4351C;margin:4px 0 0}"
+    },
+    {
+      "name": "Confirmation Panel",
+      "kind": "card",
+      "refersTo": "confirmation-panel",
+      "description": "Solid green panel: headline count, where files were saved, white Open folder link.",
+      "html": "<div class=\"ds-done-panel\"><h2>3 PowerPoint files created</h2><p>Saved in /Users/me/Slides. <a href=\"#\">Open folder</a></p></div>",
+      "css": ".ds-done-panel{font-family:system-ui, 'Segoe UI', -apple-system, sans-serif;background:#00703C;color:#FFFFFF;padding:14px 18px} .ds-done-panel h2{font-size:22px;font-weight:700;margin:0 0 2px} .ds-done-panel p{font-size:14px;margin:0} .ds-done-panel a{color:#FFFFFF;text-decoration:underline;margin-left:10px} .ds-done-panel a:focus-visible{outline:none;background:#FFDD00;color:#0B0C0C}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Short Public-Service Form",
+    "overview": "**Creative North Star: \"The Short Public-Service Form\"**\n\nThe window reads as a plain form: a title, a one-line hint, a \"PDFs\" heading, two option questions, and one green button. Every control is a question with a plain answer. There is no app chrome, no cards, no logo tile, no dark mode, and nothing decorative; the only colour that carries weight is the green of the one action and the green of the result.\n\nDensity is calm and vertical. Content sits in a single left-aligned column on white, separated by space and thin grey rules rather than boxes. State is told in words and in tinted tags, and every state change is instant. The only framed things in the window are the dashed drop area, the red-ruled error summary and the solid green confirmation panel, and each of those appears only when it has something to say.",
+    "keyCharacteristics": [
+      "White ground, near-black text, one grey for hints.",
+      "Square corners on every rectangle.",
+      "Buttons sit on a 2px darker bottom edge; one green primary, grey secondaries.",
+      "Text actions are underlined blue links, not buttons.",
+      "One yellow focus state shared by every focusable control.",
+      "One body size; rank comes from weight.",
+      "No motion: hover, focus and status changes switch instantly."
+    ],
+    "rules": [
+      {
+        "name": "The One Green Rule",
+        "body": "Solid green means the one action or its result: the primary button and the confirmation panel. Never fill anything else green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Yellow Means Focus Rule",
+        "body": "Focus Yellow is used for keyboard focus and nothing else; every focusable control (buttons, links, radios, checkboxes) shows it the same way, as a yellow fill behind ink text. Disabled controls leave the Tab order, so focus is always yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Size Rule",
+        "body": "Everything below the headline is 14px; rank comes from weight (bold vs regular) and colour (ink vs hint grey), never from a third size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fixed Furniture Rule",
+        "body": "Every file row has the same four parts in the same places: bold name over a grey detail line on the left, a 112px status tag, then one text action. Detail and action change with state; the positions never do.",
+        "section": "layout"
+      },
+      {
+        "name": "The Next Step Rule",
+        "body": "The status line beside the primary button names only what to do next (\"Add PDFs to start.\", \"Ready to convert 4 PDFs.\", \"Converting 2 of 4\").",
+        "section": "layout"
+      },
+      {
+        "name": "The Edge Not Shadow Rule",
+        "body": "A button's lift is a solid 2px band of a darker shade directly beneath it, with no blur and no offset sideways.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do phrase every option group as a bold question with plain answers beneath it.",
+      "Do keep exactly one green primary button per window, bottom-left, with the status line to its right.",
+      "Do put every button on its 2px darker bottom edge.",
+      "Do use underlined Link Blue text for minor actions (remove, open, change, clear).",
+      "Do show keyboard focus as a Focus Yellow fill with ink text on every focusable control.",
+      "Do report results in words: tag state, slide count, the saved location, the exact problem and its fix."
+    ],
+    "donts": [
+      "Don't round any rectangle; only radio buttons are circles.",
+      "Don't add shadows, gradients or blur.",
+      "Don't add a third type size or a display face; the system UI face at 22 and 14 is the whole ramp.",
+      "Don't animate: no easing, fades or slides. States switch instantly.",
+      "Don't fill anything green except the primary button and the confirmation panel.",
+      "Don't use Go Green Off behind any text other than a disabled button label."
+    ]
+  }
+}

@@ -42,23 +42,27 @@ jobs:
           pgrep -fl "PDF to PowerPoint" && echo "RUNNING (no quarantine)" || echo "NOT RUNNING (no quarantine)"
           pkill -f "PDF to PowerPoint" || true; sleep 2
       - name: Open via LaunchServices, quarantined like a browser download
+        timeout-minutes: 6
         run: |
+          t() { "$@" & p=$!; ( sleep 45; kill -9 $p 2>/dev/null ) & w=$!; wait $p; r=$?; kill $w 2>/dev/null; return $r; }
           APP="$HOME/Applications/t/PDF to PowerPoint.app"
           Q="0083;$(printf %x $(date +%s));Safari;$(uuidgen)"
-          xattr -w -r com.apple.quarantine "$Q" "$APP" 2>/dev/null || find "$APP" -exec xattr -w com.apple.quarantine "$Q" {} \;
-          xattr -l "$APP" | head -3
+          xattr -w com.apple.quarantine "$Q" "$APP"
+          xattr -l "$APP" | head -2
+          echo "== spctl"; t spctl --assess --type execute -vvv "$APP" 2>&1 || true
+          echo "== syspolicy_check"; t syspolicy_check distribution "$APP" 2>&1 | head -40 || true
           START=$(date "+%Y-%m-%d %H:%M:%S")
-          open "$APP" ; echo "open exit=$?"; sleep 15
+          ( open "$APP" > open.log 2>&1; echo "open exit=$?" >> open.log ) &
+          sleep 12
+          screencapture -x quarantined.png || true
+          cat open.log || true
           pgrep -fl "PDF to PowerPoint" && echo "RUNNING (quarantined)" || echo "NOT RUNNING (quarantined)"
-          pkill -f "PDF to PowerPoint" || true
-          echo "== spctl"; spctl --assess --type execute -vvv "$APP" 2>&1 || true
-          echo "== syspolicy_check"; syspolicy_check distribution "$APP" 2>&1 | head -40 || true
-          echo "== logs"; log show --start "$START" --style compact \
-            --predicate 'process == "syspolicyd" OR process == "amfid" OR process == "kernel" AND eventMessage CONTAINS[c] "PDF to PowerPoint" OR subsystem == "com.apple.launchservices" AND eventMessage CONTAINS[c] "PDF"' 2>/dev/null \
-            | grep -viE "TCC|sandbox: mdworker" | tail -60
-      - name: Launch the binary directly (no LaunchServices)
-        run: |
-          APP="$HOME/Applications/t/PDF to PowerPoint.app"
-          "$APP/Contents/MacOS/PDF to PowerPoint" > direct.log 2>&1 & sleep 15
-          pgrep -fl "PDF to PowerPoint" && echo "RUNNING (direct)" || { echo "NOT RUNNING (direct)"; cat direct.log; }
-          pkill -f "PDF to PowerPoint" || true
+          pkill -9 -f "PDF to PowerPoint" || true
+          echo "== logs"
+          t log show --start "$START" --style compact --predicate 'process == "syspolicyd" OR process == "amfid" OR process == "CoreServicesUIAgent" OR (process == "kernel" AND eventMessage CONTAINS[c] "AMFI")' 2>/dev/null | grep -viE "tcc|xprotect.*update" | tail -80 || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diag-${{ matrix.os }}
+          path: quarantined.png

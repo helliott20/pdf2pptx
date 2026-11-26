@@ -7,10 +7,10 @@ Turns slide-deck PDFs back into editable PowerPoint files. Text becomes real tex
 Get the latest build from **Releases → latest**:
 
 - **Windows:** `PDF-to-PowerPoint-Windows.zip`. Unzip it and run `PDF to PowerPoint.exe`. The first time, Windows SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**. The app isn't code-signed.
-- **Mac (Apple silicon, M1 and later):** `PDF-to-PowerPoint-Mac-AppleSilicon.zip`
-- **Mac (Intel):** `PDF-to-PowerPoint-Mac-Intel.zip`
+- **Mac (Apple silicon, M1 and later):** `PDF-to-PowerPoint-Mac-AppleSilicon.dmg`
+- **Mac (Intel):** `PDF-to-PowerPoint-Mac-Intel.dmg`
 
-  Unzip and drag the app to Applications. The first time, **right-click the app and choose Open**, then Open again. It isn't signed by Apple.
+  Open the .dmg and drag **PDF to PowerPoint** onto **Applications**. The app isn't signed by Apple, so the first time: open it, click **Done** on the warning, then go to **System Settings → Privacy & Security**, click **Open Anyway** and enter your password. After that it opens normally.
 
 Nothing else needs installing.
 

@@ -90,13 +90,36 @@ jobs:
             cp "dist/PDF to PowerPoint.exe" "out/PDF to PowerPoint.exe"
             (cd out && 7z a "../PDF-to-PowerPoint-${{ matrix.name }}.zip" "PDF to PowerPoint.exe")
           else
-            ditto -c -k --keepParent "dist/PDF to PowerPoint.app" "PDF-to-PowerPoint-${{ matrix.name }}.zip"
+            mkdir -p dmgroot
+            ditto "dist/PDF to PowerPoint.app" "dmgroot/PDF to PowerPoint.app"
+            ln -s /Applications dmgroot/Applications
+            hdiutil create -volname "PDF to PowerPoint" -srcfolder dmgroot -ov -format UDZO \
+              "PDF-to-PowerPoint-${{ matrix.name }}.dmg"
           fi
+
+      - name: Check the disk image (copy out like Finder, verify app is intact)
+        if: runner.os == 'macOS'
+        run: |
+          DMG="PDF-to-PowerPoint-${{ matrix.name }}.dmg"
+          MNT=$(hdiutil attach -nobrowse -readonly "$DMG" | awk -F'\t' '/Volumes/{print $NF}')
+          echo "Mounted at $MNT"; ls -la "$MNT"
+          mkdir -p ~/dmgtest && ditto "$MNT/PDF to PowerPoint.app" ~/dmgtest/"PDF to PowerPoint.app"
+          hdiutil detach "$MNT"
+          APP=~/dmgtest/"PDF to PowerPoint.app"
+          test -x "$APP/Contents/MacOS/PDF to PowerPoint" && echo "Main program keeps its run permission"
+          echo "Symlinks inside app: $(find "$APP" -type l | wc -l)"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          open "$APP"; sleep 15
+          pgrep -f "dmgtest/PDF to PowerPoint" >/dev/null && echo "App copied from the DMG opens" || { echo "App from DMG did not open"; exit 1; }
+          pkill -f "dmgtest/PDF to PowerPoint" || true
 
       - uses: actions/upload-artifact@v4
         with:
           name: PDF-to-PowerPoint-${{ matrix.name }}
-          path: PDF-to-PowerPoint-${{ matrix.name }}.zip
+          path: |
+            PDF-to-PowerPoint-${{ matrix.name }}.zip
+            PDF-to-PowerPoint-${{ matrix.name }}.dmg
+          if-no-files-found: error
 
   release:
     needs: build
@@ -112,7 +135,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           gh release delete latest --repo "$REPO" --yes --cleanup-tag || true
-          gh release create latest artifacts/*.zip --repo "$REPO" \
+          gh release create latest artifacts/* --repo "$REPO" \
             --title "PDF to PowerPoint (latest build)" \
-            --notes "Built from ${GITHUB_SHA::7}. Windows: unzip and run the .exe. Mac: unzip, then right-click the app and choose Open the first time." \
+            --notes "Built from ${GITHUB_SHA::7}. Windows: unzip and run the .exe. Mac: open the .dmg and drag the app onto Applications. The first time, open it, click Done, then System Settings > Privacy & Security > Open Anyway." \
             --target "$GITHUB_SHA"
